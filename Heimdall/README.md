@@ -4,7 +4,7 @@ A research codebase for efficient language-model training and inference on consu
 
 > Heimdall guards the Bifröst bridge: it sees far and forgets nothing.
 
-**Status.** All components run end-to-end on an AMD RX 9070 XT (ROCm 10.1, PyTorch 2.14, Python 3.14) and on CPU. 16 unit tests pass on CPU. The largest model trained from scratch is 98 M parameters / 0.8 B tokens.
+**Status.** All components run end-to-end on an AMD RX 9070 XT (ROCm 10.1, PyTorch 2.14, Python 3.14) and on CPU. 95 unit tests pass on CPU (4 more are skipped when optional dependencies such as `lm_eval` are missing). The largest model trained from scratch is 337 M parameters on 3.7 B tokens (see the [main README](../README.md), section B6); the 98 M overnight model was trained on 0.8 B tokens (4.7 h) and, in a later 11 h run, on 2.26 B tokens (`docs/DEVIR_NOTU.md`).
 
 **CLI glossary** (flag and script names are Turkish): `hibrit` hybrid · `sabit` fixed(-memory) · `gece` overnight · `hafta` week · `hedef` target · `boyut` size · `uret` generate · `hazirla` prepare (data) · `donustur` convert · `karsilastir` compare · `veri` data · `kosu` run · `kucuk/orta/temel/buyuk` small/medium/base/large · `--flip-orani` flip rate · `--hassas-bit` sensitive-matrix bits.
 
@@ -158,7 +158,7 @@ Verified (CPU, `tests/test_hibrit.py`):
 * Converted cache size is constant, and MTP-speculative output equals greedy output.
 * A CPU smoke run of all four commands on 0.8B works (tiny data, numbers not meaningful).
 
-**Not measured yet:** any conversion quality on Qwen3.8-27B, its speed on the RX 9070 XT, and stage B's real peak memory at 27B. The ≈ 12.9 GB weight figure is computed, not measured. Inference is plain PyTorch, dequantising 4-bit weights per matmul, so expect a few tokens/s; a llama.cpp port would be needed for fast daily use. MoE variants (e.g. 35B-A3B) are not supported.
+**27B results:** conversion quality (WikiText perplexity), decode and prefill speed on the RX 9070 XT and pass-key retrieval for Qwen3.8-27B are measured and reported in the [main README](../README.md#bifrost-on-qwen38-27b). **Not measured separately:** stage B's real peak memory at 27B; the ≈ 12.9 GB weight figure is computed, not measured. Inference through this section's own PyTorch code dequantises 4-bit weights per matmul, so expect a few tokens/s; for fast use run the converted model in llama.cpp (see [`llamacpp/`](llamacpp/README.md)). MoE variants (e.g. 35B-A3B) are not supported.
 
 ---
 
