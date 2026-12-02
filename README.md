@@ -1,13 +1,26 @@
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/valerois-wordmark-on-dark-2400.png"><img alt="Valerois" src="docs/brand/valerois-wordmark-on-light-2400.png" height="36"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/valerois-wordmark-on-dark-2400.png"><img alt="Valerois" src="docs/brand/valerois-wordmark-on-light-2400.png" height="36"></picture></p>
 
-# Bifrost & Heimdall
+<h1 align="center">Bifrost &amp; Heimdall</h1>
 
-**Long-context language models that fit on one consumer GPU.** Bifrost converts a pretrained model's growing attention layers into constant-memory layers; Heimdall is the research codebase around it (hybrid architecture, 1-bit training, kernels, a llama.cpp port and an OpenAI-compatible server).
+<p align="center"><b>Long-context language models on one consumer GPU.</b></p>
 
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-informational)
-![GPU: ROCm · CUDA · Vulkan](https://img.shields.io/badge/GPU-ROCm%20%C2%B7%20CUDA%20%C2%B7%20Vulkan-555)
-![Measured on: one RX 9070 XT](https://img.shields.io/badge/measured%20on-one%20RX%209070%20XT%2016%20GB-6b4bd6)
+<p align="center">
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg"></a>
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-informational">
+  <img alt="GPU: ROCm · CUDA · Vulkan" src="https://img.shields.io/badge/GPU-ROCm%20%C2%B7%20CUDA%20%C2%B7%20Vulkan-555">
+  <img alt="Measured on: one RX 9070 XT" src="https://img.shields.io/badge/measured%20on-one%20RX%209070%20XT%2016%20GB-6b4bd6">
+</p>
+
+**The problem:** a Transformer keeps a key and a value for every token it has read, so on a 16 GB GPU a long context runs out of memory long before the model's weights do. **Bifrost** fixes this for models that already exist: it turns most of their attention layers into fixed-size memory without retraining the model.
+
+- **3.2× smaller cache at 128K tokens** on Qwen3.8-27B (8.0 → 2.5 GB with f16 KV, 1.1 GB with q4_0 KV, by calculation): 12 of its 16 attention layers become constant-memory.
+- **Long prompts get faster, not slower:** the same decode speed at 32K (33.7 t/s) and 32 % faster prefill (595 → 788 t/s). Short contexts are 7–9 % slower.
+- **Quality stays close:** WikiText-2 perplexity 5.98 → 6.15 (+2.9 %); pass-key recall 6/6 at 32K and 4/6 at 64K.
+- **Converted on the same single 16 GB GPU:** the pretrained weights stay frozen; about eight small tensors per converted layer are trained.
+- **Runs where you already run models:** a 16-file llama.cpp patch (Vulkan, CUDA/HIP) and an OpenAI-compatible server.
+- **Heimdall-Bit, trained from scratch with 1-bit feed-forward layers:** a 337 M model on 3.7 B tokens, in GPT-2-small's range on ARC and HellaSwag with 1/80 of Pythia's training tokens.
+
+<p align="center"><a href="#quick-start"><b>Quick start</b></a> · <a href="#bifrost-on-qwen38-27b">Results</a> · <a href="#how-bifrost-works">How it works</a> · <a href="#limitations">Limitations</a></p>
 
 | | Qwen3.8-27B, original | Qwen3.8-27B, Bifrost 12/4 |
 |---|---|---|
