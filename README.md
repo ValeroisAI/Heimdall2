@@ -313,3 +313,7 @@ Apache License 2.0, see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). The llama.c
   url    = {https://github.com/ValeroisAI/Heimdall2}
 }
 ```
+
+## About Valerois
+
+[Valerois](https://valerois.com/) is an independent AI lab in Kayseri, Türkiye. We also make [Pascel](https://pascel.si/), an AI assistant for the browser and the desktop.
