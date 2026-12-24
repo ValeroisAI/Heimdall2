@@ -1,0 +1,43 @@
+{
+  "sources": [
+    {
+      "name": "fineweb-edu",
+      "hf_repo": "HuggingFaceFW/fineweb-edu",
+      "origin": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu",
+      "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "license": "ODC-By (collection); original page terms vary",
+      "lang": "en",
+      "paths": [
+        "sample/10BT/000_00000.parquet"
+      ],
+      "id_field": "url",
+      "max_tokens": 400000
+    },
+    {
+      "name": "fineweb-2",
+      "hf_repo": "HuggingFaceFW/fineweb-2",
+      "origin": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2",
+      "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "license": "ODC-By (collection); original page terms vary",
+      "lang": "tr",
+      "paths": [
+        "data/tur_Latn/train/000_00000.parquet"
+      ],
+      "id_field": "url",
+      "max_tokens": 400000
+    },
+    {
+      "name": "finemath",
+      "hf_repo": "HuggingFaceTB/finemath",
+      "origin": "https://huggingface.co/datasets/HuggingFaceTB/finemath",
+      "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+      "license": "ODC-By (collection); original page terms vary",
+      "lang": "en",
+      "paths": [
+        "finemath-4plus/train-00000-of-00064.parquet"
+      ],
+      "id_field": "url",
+      "max_tokens": 200000
+    }
+  ]
+}
